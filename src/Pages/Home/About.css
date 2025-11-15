@@ -1,0 +1,100 @@
+/* AboutSection.css
+   - book-flip effect (CSS-only) and gentle float + hover lift
+   - uses preserve-3d and backface-visibility
+*/
+
+.book-wrap {
+  width: 100%;
+  height: 100%;
+  perspective: 1200px; /* depth */
+  -webkit-perspective: 1200px;
+}
+
+.book-side {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(.2,.9,.2,1);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(15, 15, 15, 0.18);
+}
+
+/* front sits normally; back rotated */
+.book-front {
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+.book-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotateY(-180deg);
+  z-index: 1;
+}
+
+/* Flip container - when hovered, rotate the inner sides */
+.book-wrap:hover .book-front {
+  transform: rotateY(180deg);
+}
+.book-wrap:hover .book-back {
+  transform: rotateY(0deg);
+}
+
+/* preserve smoothness on mobile - don't force heavy 3D on tiny screens */
+@media (max-width: 640px) {
+  .book-wrap:hover .book-front,
+  .book-wrap:hover .book-back {
+    transform: none;
+  }
+}
+
+/* Floating small card */
+.float-card {
+  border-radius: 6px;
+  overflow: hidden;
+  transform-origin: center;
+  transition: transform 0.6s cubic-bezier(.2,.9,.2,1), box-shadow 0.45s;
+  will-change: transform;
+  box-shadow: 0 8px 28px rgba(15, 15, 15, 0.12);
+}
+
+/* subtle floating animation (slow) */
+@keyframes float-slow {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+.float-card img {
+  display: block;
+}
+
+/* apply animation but pause during hover to maintain interactivity */
+.float-card {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+/* hover lift */
+.float-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(15, 15, 15, 0.18);
+}
+
+/* improve 3D rendering performance */
+.book-side img,
+.float-card img {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* optional: add a soft highlight on hover for the main (book) image */
+.book-wrap:hover .book-front img,
+.book-wrap:hover .book-back img {
+  filter: brightness(1.02);
+  transition: filter 0.6s;
+}

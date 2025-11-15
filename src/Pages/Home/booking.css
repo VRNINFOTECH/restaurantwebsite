@@ -1,0 +1,7 @@
+.parallax-bg {
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  transition: background-position 0.2s ease-out;
+  will-change: background-position;
+}
